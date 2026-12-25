@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Momo Mania — Magnetic Liquid-Sauce Button System
+   Three culinary variants backed by real macro photographic textures:
+     - sauce-button--mayo  (thick creamy ivory, espresso ink)
+     - sauce-button--green (stone-ground coriander green, warm ivory ink)
+     - sauce-button--red   (roasted chilli red, warm ivory ink)
+   Decorative liquid <canvas> uses pointer-events: none and never alters
+   the native button/anchor box model, keyboard focus, or click execution.
+   ========================================================================== */
+
+.sauce-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: visible;
+  isolation: isolate;
+  vertical-align: middle;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sauce-button--compact {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.88rem;
+}
+
+.sauce-button--lg {
+  min-height: 52px;
+  padding: 0 36px;
+  font-size: 0.98rem;
+}
+
+/* Keep the text completely stationary and crisp above the deforming sauce */
+.sauce-button__label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.sauce-button__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Once the live canvas paints the photographic liquid body, suppress the static
+   CSS plate underneath so only the deforming organic silhouette is visible. */
+.sauce-button.is-liquid-ready {
+  background-image: none !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Subtle tactile click/tap compression on both desktop & touch devices */
+.sauce-button:active {
+  transform: scale(0.982);
+}
+
+/* Touch / no-JS / reduced-motion static press & focus states */
+.sauce-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.specialities-section .sauce-button:focus-visible,
+.menu-section .sauce-button:focus-visible,
+.story-section .sauce-button:focus-visible,
+.visit-section .sauce-button:focus-visible {
+  outline-color: var(--terracotta);
+}
+
+/* --------------------------------------------------------------------------
+   MAYONNAISE — Natural warm ivory cream, espresso ink (~13:1), zero plastic bevel
+   -------------------------------------------------------------------------- */
+.sauce-button--mayo {
+  color: #241611;
+  background-color: #EFE2CA;
+  background-image:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.14) 0%, rgba(212, 194, 162, 0.20) 100%),
+    url("../Assets/12_Sauces/mayo-texture.webp");
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(12, 7, 4, 0.22);
+}
+
+.sauce-button--mayo:hover,
+.sauce-button--mayo:focus-visible {
+  filter: brightness(1.02);
+  box-shadow: 0 6px 18px rgba(12, 7, 4, 0.26);
+}
+
+.sauce-button--mayo .sauce-button__label {
+  text-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   GREEN CHUTNEY — Natural coriander-green paste, warm ivory ink (~6.8:1)
+   -------------------------------------------------------------------------- */
+.sauce-button--green {
+  color: #F6ECD9;
+  background-color: #2D5D2F;
+  background-image:
+    linear-gradient(180deg, rgba(28, 56, 26, 0.24) 0%, rgba(16, 36, 16, 0.40) 100%),
+    url("../Assets/12_Sauces/green-chutney-texture.webp");
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(12, 10, 6, 0.24);
+}
+
+.sauce-button--green:hover,
+.sauce-button--green:focus-visible {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(12, 10, 6, 0.30);
+}
+
+.sauce-button--green .sauce-button__label {
+  text-shadow: 0 1px 2px rgba(12, 24, 12, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   RED CHUTNEY — Deep roasted chilli paste, warm ivory ink (~7.2:1)
+   -------------------------------------------------------------------------- */
+.sauce-button--red {
+  color: #F6ECD9;
+  background-color: #80231A;
+  background-image:
+    linear-gradient(180deg, rgba(88, 22, 14, 0.24) 0%, rgba(48, 10, 6, 0.42) 100%),
+    url("../Assets/12_Sauces/red-chutney-texture.webp");
+  border-color: transparent;
+  box-shadow: 0 5px 16px rgba(10, 5, 3, 0.30);
+}
+
+.sauce-button--red:hover,
+.sauce-button--red:focus-visible {
+  filter: brightness(1.06);
+  box-shadow: 0 7px 20px rgba(10, 5, 3, 0.36);
+}
+
+.sauce-button--red .sauce-button__label {
+  text-shadow: 0 1px 2px rgba(28, 8, 5, 0.48);
+}
+
+/* Neutralize conflicting legacy underline/arrow styles when an editorial-link
+   or chapter-book-btn is upgraded to a sauce button */
+a.editorial-link.sauce-button {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0;
+}
+
+a.editorial-link.sauce-button:hover,
+a.editorial-link.sauce-button:focus-visible {
+  border-bottom-color: transparent;
+}
+
+a.editorial-link.sauce-button--mayo:hover,
+a.editorial-link.sauce-button--mayo:focus-visible {
+  color: #241611;
+}
+
+a.editorial-link.sauce-button--red:hover,
+a.editorial-link.sauce-button--red:focus-visible,
+a.editorial-link.sauce-button--green:hover,
+a.editorial-link.sauce-button--green:focus-visible {
+  color: #F6ECD9;
+}
+
+a.chapter-book-btn.sauce-button {
+  gap: 8px;
+}
+
+a.chapter-book-btn.sauce-button::after {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  transition: transform 0.22s var(--ease-out);
+}
+
+a.chapter-book-btn.sauce-button--green::after {
+  color: rgba(246, 236, 217, 0.9);
+}
+
+a.chapter-book-btn.sauce-button--mayo::after {
+  color: #8B3025;
+}
+
+a.chapter-book-btn.sauce-button:hover::after,
+a.chapter-book-btn.sauce-button:focus-visible::after {
+  transform: translateX(3px);
+}
+
+a.hero-cta.sauce-button,
+a.hero-cta-secondary.sauce-button,
+a.book-cta-primary.sauce-button {
+  transform: none;
+}
+
+a.hero-cta.sauce-button:active,
+a.hero-cta-secondary.sauce-button:active,
+a.book-cta-primary.sauce-button:active {
+  transform: scale(0.982);
+}
+
+/* Reduced motion & coarse pointers: disable canvas completely, keep textures */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .sauce-button__canvas {
+    display: none !important;
+  }
+
+  .sauce-button.is-liquid-ready {
+    background-image: unset !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sauce-button,
+  .sauce-button * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
