@@ -4,22 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Momo Mania — Hand-folded momos &amp; house chutney</title>
-  <meta name="description" content="Momo Mania showcases hand-folded momos, house chutney, and nine dishes across Veg, Chicken, and Specials in a static restaurant presentation.">
+  <meta name="description" content="Momo Mania is a fictional restaurant website design demonstration showcasing hand-folded momos, house chutney, 67 illustrative menu entries across 11 categories, and an interactive digital menu book.">
   <meta name="theme-color" content="#241611">
-  <meta property="og:title" content="Momo Mania">
-  <meta property="og:description" content="Hand-folded momos &amp; house chutney.">
+  <meta property="og:title" content="Momo Mania — Hand-folded momos &amp; house chutney">
+  <meta property="og:description" content="A fictional restaurant design demonstration featuring 67 illustrative momo entries, house chutney, and an interactive digital menu book.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Momo Mania">
+  <meta property="og:image" content="Assets/02_Hero/hero-desktop.webp">
+  <meta property="og:image:alt" content="Six steamed momos around a stoneware bowl of chilli chutney in a bamboo steamer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Momo Mania — Concept Restaurant Showcase">
+  <meta name="twitter:description" content="Hand-folded momos &amp; house chutney — static developer portfolio demonstration.">
+  <meta name="twitter:image" content="Assets/02_Hero/hero-desktop.webp">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Momo Mania",
+      "description": "Fictional Himalayan restaurant website and interactive digital menu book created as a static developer portfolio demonstration.",
+      "inLanguage": "en",
+      "genre": "Portfolio design demonstration"
+    }
+  </script>
 
   <link rel="icon" href="Assets/01_Brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="Assets/01_Brand/favicon.png" type="image/png" sizes="128x128">
   <link rel="apple-touch-icon" href="Assets/01_Brand/favicon.png">
 
-  <link rel="preload" href="Assets/05_Typography/Eczar_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="Assets/05_Typography/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="Assets/05_Typography/Eczar_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Assets/05_Typography/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="Assets/02_Hero/hero-desktop.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
   <link rel="preload" href="Assets/02_Hero/hero-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sauce-buttons.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +47,8 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a class="brand-link" href="#top" aria-label="Momo Mania home">
-        <img src="Assets/01_Brand/logo-horizontal-dark.svg" alt="Momo Mania" width="220" height="34" decoding="async">
+        <img class="brand-crest" src="Assets/01_Brand/logo-mark-cream.svg" alt="" width="34" height="28" aria-hidden="true" decoding="async">
+        <img class="brand-wordmark" src="Assets/01_Brand/logo-horizontal-dark.svg" alt="Momo Mania" width="220" height="34" decoding="async">
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
@@ -37,6 +57,7 @@
         <a href="#story">Story</a>
         <a href="#gallery">Gallery</a>
         <a href="#visit">Visit</a>
+        <a class="nav-book-cta" href="menu.html?chapter=cover">View Menu Book</a>
       </nav>
 
       <button
@@ -69,6 +90,7 @@
       <div class="mobile-drawer-links">
         <a href="#specialities" data-close-drawer>Specialities</a>
         <a href="#menu" data-close-drawer>Menu</a>
+        <a href="menu.html?chapter=cover" data-close-drawer>View Menu Book</a>
         <a href="#chutney" data-close-drawer>Chutney</a>
         <a href="#story" data-close-drawer>Story</a>
         <a href="#gallery" data-close-drawer>Gallery</a>
@@ -98,63 +120,106 @@
             <div class="hero-photo-scrim" aria-hidden="true"></div>
           </div>
 
-          <!-- Layer B: Espresso studio glow for the isolated steamer scroll phase -->
+          <!-- Layer B: Dark walnut dining surface & warm directional studio light -->
           <div class="hero-studio-glow" id="hero-studio-glow" aria-hidden="true"></div>
 
           <!-- Centered persistent brand crown -->
           <div class="hero-copy" id="hero-copy">
             <h1 id="hero-title" class="hero-title">Momo Mania</h1>
 
-            <div class="ornament hero-ornament" aria-hidden="true">
-              <svg width="108" height="14" viewBox="0 0 108 14" fill="none">
-                <line x1="0" y1="7" x2="39" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"></line>
-                <path d="M44 7 L49 2 L54 7 L59 2 L64 7 L59 12 L54 7 L49 12 Z" stroke="currentColor" stroke-width="1" stroke-linejoin="miter"></path>
-                <line x1="69" y1="7" x2="108" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"></line>
-              </svg>
-            </div>
+            <div class="hero-rule" aria-hidden="true"></div>
 
             <div class="hero-subtitle-stack">
               <p class="hero-subtitle hero-subtitle-intro" id="hero-sub-intro">Hand-folded momos &amp; house chutney</p>
               <p class="hero-subtitle hero-subtitle-open" id="hero-sub-open">Six parcels, lifted straight from the steam.</p>
+              <p class="hero-subtitle hero-subtitle-trio" id="hero-sub-trio">Steamed, pan-fried, and steeped in jhol.</p>
             </div>
 
-            <a class="hero-cta" id="hero-cta" href="#menu">Explore Menu</a>
+            <div class="hero-actions" id="hero-cta">
+              <a class="hero-cta sauce-button sauce-button--red" href="#menu">Explore Menu</a>
+              <a class="hero-cta-secondary sauce-button sauce-button--mayo" href="menu.html?chapter=cover">View Menu Book</a>
+            </div>
             <p class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">Scroll to open the steamer</p>
           </div>
 
-          <!-- Layer C: Scroll-driven bamboo steamer cutouts (CSS perspective layers) -->
+          <!-- Layer C: Three-dish scroll reveal (steamer center + flanking pan-fried & jhol) -->
           <div class="hero-steamer-layer" id="hero-steamer-layer">
-            <div class="steamer-perspective">
-              <div class="steamer-rig" id="steamer-rig">
-                <div class="steamer-table-shadow" id="steamer-table-shadow" aria-hidden="true"></div>
-
-                <div class="steamer-basket-layer" id="steamer-basket">
+            <div class="hero-trio-stage" id="hero-trio-stage">
+              <!-- Left dish: originates behind central steamer, glides smoothly left -->
+              <figure class="hero-side-dish hero-dish-left" id="hero-dish-left">
+                <div class="dish-contact-shadow" aria-hidden="true"></div>
+                <div class="side-dish-art">
                   <img
-                    src="Assets/02_Hero/basket.webp"
-                    alt="Bamboo steamer basket filled with six steamed momos garnished with coriander beside a bowl of chilli chutney"
-                    width="1350"
-                    height="900"
-                    decoding="async">
-                  <div class="steamer-interior-shadow" id="steamer-interior-shadow" aria-hidden="true"></div>
-                </div>
-
-                <div class="steamer-steam" id="steamer-steam" aria-hidden="true">
-                  <span class="steam-wisp steam-wisp-1"></span>
-                  <span class="steam-wisp steam-wisp-2"></span>
-                  <span class="steam-wisp steam-wisp-3"></span>
-                  <span class="steam-wisp steam-wisp-4"></span>
-                </div>
-
-                <div class="steamer-lid-layer" id="steamer-lid">
-                  <img
-                    src="Assets/02_Hero/lid.webp"
-                    alt=""
-                    width="1250"
-                    height="625"
-                    aria-hidden="true"
+                    src="Assets/02_Hero/pan-fried-platter.webp"
+                    alt="Six golden crispy pan-fried momos nestled in thick glossy reddish-brown gravy with sesame seeds and coriander on a dark ceramic platter"
+                    width="1080"
+                    height="720"
+                    loading="lazy"
                     decoding="async">
                 </div>
-              </div>
+                <figcaption class="trio-label" id="trio-label-left">
+                  <span class="trio-label-title">Pan-Fried</span>
+                  <span class="trio-label-note">Crispy crust &amp; rich gravy</span>
+                </figcaption>
+              </figure>
+
+              <!-- Right dish: originates behind central steamer, glides smoothly right -->
+              <figure class="hero-side-dish hero-dish-right" id="hero-dish-right">
+                <div class="dish-contact-shadow" aria-hidden="true"></div>
+                <div class="side-dish-art">
+                  <img
+                    src="Assets/02_Hero/jhol-bowl.webp"
+                    alt="Six steamed Nepalese jhol momos nestled in rich amber roasted sesame-tomato broth inside a rustic ceramic bowl"
+                    width="1080"
+                    height="720"
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <figcaption class="trio-label" id="trio-label-right">
+                  <span class="trio-label-title">Jhol Momos</span>
+                  <span class="trio-label-note">Sesame-tomato broth</span>
+                </figcaption>
+              </figure>
+
+              <!-- Central dominant bamboo steamer -->
+              <figure class="steamer-perspective" id="hero-dish-center">
+                <div class="steamer-rig" id="steamer-rig">
+                  <div class="steamer-table-shadow" id="steamer-table-shadow" aria-hidden="true"></div>
+
+                  <div class="steamer-basket-layer" id="steamer-basket">
+                    <img
+                      src="Assets/02_Hero/basket.webp"
+                      alt="Bamboo steamer basket filled with six steamed momos garnished with coriander beside a bowl of chilli chutney"
+                      width="1350"
+                      height="900"
+                      loading="lazy"
+                      decoding="async">
+                    <div class="steamer-interior-shadow" id="steamer-interior-shadow" aria-hidden="true"></div>
+                  </div>
+
+                  <div class="steamer-steam" id="steamer-steam" aria-hidden="true">
+                    <span class="steam-wisp steam-wisp-1"></span>
+                    <span class="steam-wisp steam-wisp-2"></span>
+                    <span class="steam-wisp steam-wisp-3"></span>
+                    <span class="steam-wisp steam-wisp-4"></span>
+                  </div>
+
+                  <div class="steamer-lid-layer" id="steamer-lid">
+                    <img
+                      src="Assets/02_Hero/lid.webp"
+                      alt=""
+                      width="1250"
+                      height="625"
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async">
+                  </div>
+                </div>
+                <figcaption class="trio-label trio-label-center" id="trio-label-center">
+                  <span class="trio-label-title">Steamed</span>
+                  <span class="trio-label-note">Bamboo basket &amp; chutney</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
@@ -168,100 +233,61 @@
         <div class="section-head" data-reveal>
           <div class="section-head-copy">
             <h2 id="specialities-heading" class="section-heading">Signature plates</h2>
-            <p class="section-intro">Three house plates that define the kitchen—steamed gentle, tossed glossy, and charred smoky.</p>
+            <p class="section-intro">Three plates that set the tone—steamed light, tossed in chilli glaze, and charred over smoke.</p>
           </div>
-          <a class="editorial-link" href="#menu">View full menu</a>
+          <a class="editorial-link sauce-button sauce-button--compact sauce-button--mayo" href="#menu">View full menu</a>
         </div>
 
-        <div class="ornament-rule" aria-hidden="true">
-          <svg width="160" height="14" viewBox="0 0 160 14" fill="none">
-            <line x1="0" y1="7" x2="62" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"></line>
-            <path d="M68 7 L74 2 L80 7 L86 2 L92 7 L86 12 L80 7 L74 12 Z" stroke="currentColor" stroke-width="1"></path>
-            <line x1="98" y1="7" x2="160" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"></line>
-          </svg>
-        </div>
+        <div class="section-hairline" aria-hidden="true"></div>
 
-        <div class="specialities-grid">
-          <article class="sig-lead" data-reveal>
-            <button type="button" class="gold-frame frame-ratio-32 dish-trigger" data-dish-id="tandoori-chicken" aria-label="View Tandoori chicken photograph">
-              <img
-                src="Assets/03_Menu/tandoori-chicken.webp"
-                alt="Six tandoori chicken momos charred in smoky red masala with sliced red onion, coriander and chilli chutney"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-            </button>
-            <div class="sig-lead-body">
-              <div class="sig-title-row">
-                <h3 class="sig-title">Tandoori chicken</h3>
-                <span class="price-tag">&#8377;170</span>
-              </div>
-              <p class="sig-copy">Charred in smoky masala, 6 pieces — finished with sliced red onion, fresh coriander, and a stoneware bowl of house chutney.</p>
-            </div>
-          </article>
-
-          <div class="sig-stack">
-            <article class="sig-item" data-reveal>
-              <button type="button" class="gold-frame frame-ratio-32 dish-trigger" data-dish-id="chilli-paneer" aria-label="View Chilli paneer momo photograph">
-                <img
-                  src="Assets/03_Menu/chilli-paneer.webp"
-                  alt="Chilli paneer momos tossed in glossy red sauce with bell peppers, spring onion and sesame seeds"
-                  width="1000"
-                  height="667"
-                  loading="lazy"
-                  decoding="async">
-              </button>
-              <div class="sig-item-body">
-                <div class="sig-title-row">
-                  <h3 class="sig-title-sm">Chilli paneer momo</h3>
-                  <span class="price-tag">&#8377;150</span>
-                </div>
-                <p class="sig-copy">Tossed with peppers and sauce, 6 pieces</p>
-              </div>
-            </article>
-
-            <article class="sig-item" data-reveal>
-              <button type="button" class="gold-frame frame-ratio-32 dish-trigger" data-dish-id="veg-steamed" aria-label="View Veg steamed photograph">
-                <img
-                  src="Assets/03_Menu/veg-steamed.webp"
-                  alt="Six steamed vegetable momos garnished with coriander alongside a stoneware bowl of chilli chutney"
-                  width="900"
-                  height="600"
-                  loading="lazy"
-                  decoding="async">
-              </button>
-              <div class="sig-item-body">
-                <div class="sig-title-row">
-                  <h3 class="sig-title-sm">Veg steamed</h3>
-                  <span class="price-tag">&#8377;80</span>
-                </div>
-                <p class="sig-copy">Cabbage, carrot and onion, 6 pieces</p>
-              </div>
-            </article>
-          </div>
+        <div class="specialities-grid" id="specialities-grid">
+          <!-- Populated dynamically from data/menu.json via js/menu-service.js -->
         </div>
       </div>
     </section>
 
-    <!-- 3. Interactive Editorial Menu (All 9 Canonical Dishes Preserved) -->
+    <!-- 3. Interactive Food Marquees over Honey Oak Wood Surface -->
     <section class="menu-section" id="menu" aria-labelledby="menu-heading">
-      <div class="container">
-        <div class="menu-header">
-          <h2 id="menu-heading" class="section-heading">Menu</h2>
-          <div class="menu-filters" id="menu-filters" role="group" aria-label="Filter menu by category">
-            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="Veg" aria-pressed="false">Veg</button>
-            <button type="button" class="filter-btn" data-filter="Chicken" aria-pressed="false">Chicken</button>
-            <button type="button" class="filter-btn" data-filter="Specials" aria-pressed="false">Specials</button>
-            <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+      <div class="menu-wood-sticky" aria-hidden="true">
+        <div class="menu-wood-surface"></div>
+        <div class="menu-wood-veil"></div>
+      </div>
+
+      <div class="menu-foreground">
+        <div class="container">
+          <div class="menu-header">
+            <div class="menu-heading-wrap">
+              <h2 id="menu-heading" class="section-heading">Menu</h2>
+              <p class="menu-note"><span class="menu-note-marquee">Drag or swipe each row &middot; Hover or focus to pause &middot; </span>Open any chapter in the digital menu book.</p>
+            </div>
+            <a class="editorial-link sauce-button sauce-button--compact sauce-button--mayo" href="menu.html?chapter=contents">Open Menu Book</a>
           </div>
+
+          <p class="sr-only" id="menu-status" aria-live="polite"></p>
         </div>
 
-        <p class="sr-only" id="menu-status" aria-live="polite"></p>
+        <div class="menu-canvas menu-marquees" id="menu-canvas">
+          <!-- Seamless alternating infinite marquees populated from data/menu.json -->
+        </div>
 
-        <div class="menu-canvas" id="menu-canvas">
-          <!-- Populated dynamically from the nine canonical dishes in js/main.js -->
+        <div class="container">
+          <!-- Photographic editorial grid for the 7 new fusion chapters -->
+          <div class="styles-index" id="styles-index" aria-labelledby="styles-index-heading">
+            <div class="styles-index-head">
+              <div class="styles-index-copy">
+                <h3 id="styles-index-heading" class="styles-index-title">Discover by style</h3>
+                <p class="styles-index-note" id="styles-index-note">Seven fusion chapters inside the menu book, eight preparations each.</p>
+              </div>
+              <a class="editorial-link sauce-button sauce-button--compact sauce-button--mayo" href="menu.html?chapter=pahari">Browse all chapters</a>
+            </div>
+            <ul class="styles-editorial" id="styles-grid">
+              <!-- Populated from data/menu.json (3 top feature plates + 4 balanced plates) -->
+            </ul>
+          </div>
+
+          <div class="menu-book-cta-row">
+            <a class="book-cta-primary sauce-button sauce-button--lg sauce-button--red" href="menu.html?chapter=cover">Explore Full Menu</a>
+          </div>
         </div>
       </div>
     </section>
@@ -291,14 +317,6 @@
 
       <div class="chutney-note-band">
         <div class="container">
-          <div class="ornament-rule ornament-rule-dark" aria-hidden="true">
-            <svg width="160" height="14" viewBox="0 0 160 14" fill="none">
-              <line x1="0" y1="7" x2="62" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></line>
-              <path d="M68 7 L74 2 L80 7 L86 2 L92 7 L86 12 L80 7 L74 12 Z" stroke="currentColor" stroke-width="1"></path>
-              <line x1="98" y1="7" x2="160" y2="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></line>
-            </svg>
-          </div>
-
           <div class="chutney-grid" data-reveal>
             <h2 class="chutney-heading">House chutney</h2>
             <div class="chutney-copy">
@@ -350,144 +368,90 @@
         <div class="section-head section-head-dark" data-reveal>
           <div class="section-head-copy">
             <h2 id="gallery-heading" class="section-heading section-heading-dark">From the table</h2>
-            <p class="section-intro section-intro-dark">Plates photographed on dark walnut beside warm window light and stoneware.</p>
+            <p class="section-intro section-intro-dark">Kitchen light, folding work, stone-ground chutney, and poured jhol.</p>
           </div>
         </div>
 
-        <div class="gallery-mosaic">
-          <figure class="gallery-item gallery-item-lead" data-reveal>
-            <button type="button" class="gold-frame frame-ratio-phi gallery-trigger" data-gallery-index="0" aria-label="Inspect photograph: Hand-folding fresh dough">
+        <div class="gallery-curated">
+          <figure class="gallery-item gallery-item-banner" data-reveal>
+            <button type="button" class="gold-frame frame-ratio-169 gallery-trigger" data-gallery-index="0" aria-label="Inspect photograph: Stacked bamboo steamers in evening light">
               <img
-                src="Assets/04_Story_and_Poem/hand-folding.webp"
-                alt="Hands pinching pleats into fresh momo dough beside a steel bowl of filling and crushed chillies"
-                width="1448"
-                height="1086"
+                src="Assets/08_Gallery/gal-steamers-light.webp"
+                alt="Three stacked bamboo momo steamers steaming in warm afternoon sunlight beside a ceramic bowl of dried red chillies"
+                width="1440"
+                height="810"
                 loading="lazy"
                 decoding="async">
             </button>
-            <figcaption>Evening prep at the folding table</figcaption>
+            <figcaption>Stacked bamboo steamers in late afternoon light</figcaption>
           </figure>
 
-          <div class="gallery-side-stack">
+          <div class="gallery-strip">
             <figure class="gallery-item" data-reveal>
-              <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="1" aria-label="Inspect photograph: Chilli paneer momo">
+              <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="1" aria-label="Inspect photograph: Raw hand-pleated dough parcels">
                 <img
-                  src="Assets/03_Menu/chilli-paneer.webp"
-                  alt="Chilli paneer momos tossed with peppers, sesame seeds and spring onion"
-                  width="1000"
-                  height="667"
+                  src="Assets/08_Gallery/gal-pleating-macro.webp"
+                  alt="Macro close-up of raw hand-pleated momo parcels lined on flour-dusted dark walnut wood"
+                  width="1080"
+                  height="720"
                   loading="lazy"
                   decoding="async">
               </button>
-              <figcaption>Chilli paneer momo</figcaption>
+              <figcaption>Hand-pleated parcels before the boil</figcaption>
             </figure>
 
             <figure class="gallery-item" data-reveal>
-              <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="2" aria-label="Inspect photograph: Cheese corn">
+              <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="2" aria-label="Inspect photograph: Stone-ground roasted chilli chutney">
                 <img
-                  src="Assets/03_Menu/cheese-corn.webp"
-                  alt="Cheese corn momos with melted cheese and golden sweet corn kernels"
-                  width="900"
-                  height="600"
+                  src="Assets/08_Gallery/gal-chutney-mortar.webp"
+                  alt="Dark volcanic stone mortar and pestle filled with freshly crushed roasted red chillies, garlic and charred tomatoes"
+                  width="1080"
+                  height="720"
                   loading="lazy"
                   decoding="async">
               </button>
-              <figcaption>Cheese corn</figcaption>
+              <figcaption>Chutney crushed in volcanic stone</figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-reveal>
+              <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="3" aria-label="Inspect photograph: Pouring warm sesame-tomato jhol broth">
+                <img
+                  src="Assets/08_Gallery/gal-jhol-pour.webp"
+                  alt="Amber roasted sesame-tomato jhol broth pouring from a ceramic ladle over steamed momos in a dark stoneware bowl"
+                  width="1080"
+                  height="720"
+                  loading="lazy"
+                  decoding="async">
+              </button>
+              <figcaption>Sesame-tomato jhol poured warm</figcaption>
             </figure>
           </div>
-
-          <figure class="gallery-item gallery-item-third" data-reveal>
-            <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="3" aria-label="Inspect photograph: Veg fried">
-              <img
-                src="Assets/03_Menu/veg-fried.webp"
-                alt="Golden fried vegetable momos with crisp pleated crusts and chilli chutney"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-            </button>
-            <figcaption>Veg fried</figcaption>
-          </figure>
-
-          <figure class="gallery-item gallery-item-third" data-reveal>
-            <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="4" aria-label="Inspect photograph: Chicken steamed">
-              <img
-                src="Assets/03_Menu/chicken-steamed.webp"
-                alt="Steamed minced chicken momos served with house chilli chutney"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-            </button>
-            <figcaption>Chicken steamed</figcaption>
-          </figure>
-
-          <figure class="gallery-item gallery-item-third" data-reveal>
-            <button type="button" class="gold-frame frame-ratio-32 gallery-trigger" data-gallery-index="5" aria-label="Inspect photograph: Chocolate momo">
-              <img
-                src="Assets/03_Menu/chocolate.webp"
-                alt="Cocoa-dusted chocolate momos with molten dark chocolate filling"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-            </button>
-            <figcaption>Chocolate momo — a warm, sweet finish</figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 7. Contact & Location Section (Explicit Illustrative Placeholders) -->
+    <!-- 7. Visit Momo Mania (Honey-Oak Veil Bookend) -->
     <section class="visit-section" id="visit" aria-labelledby="visit-heading">
-      <div class="container">
-        <div class="visit-grid">
-          <div class="visit-details" data-reveal>
-            <h2 id="visit-heading" class="section-heading">Visit &amp; contact</h2>
-            <p class="demo-notice">
-              Illustrative showcase only — address, telephone, email, opening hours, social links, and directions below are unconfirmed placeholder fields.
-            </p>
+      <div class="visit-wood-sticky" aria-hidden="true">
+        <div class="visit-wood-surface"></div>
+        <div class="visit-wood-veil"></div>
+      </div>
 
-            <dl class="contact-list">
-              <div class="contact-row">
-                <dt>Address</dt>
-                <dd>Street address to be confirmed<br>Neighbourhood, City, PIN <em>(illustrative)</em></dd>
-              </div>
-              <div class="contact-row">
-                <dt>Telephone</dt>
-                <dd>Telephone number to be confirmed <em>(illustrative)</em></dd>
-              </div>
-              <div class="contact-row">
-                <dt>Email</dt>
-                <dd>Email address to be confirmed <em>(illustrative)</em></dd>
-              </div>
-              <div class="contact-row">
-                <dt>Opening hours</dt>
-                <dd>Daily hours to be confirmed <em>(illustrative)</em></dd>
-              </div>
-              <div class="contact-row">
-                <dt>Social media</dt>
-                <dd>Instagram &amp; social handle to be confirmed <em>(illustrative)</em></dd>
-              </div>
-            </dl>
-          </div>
+      <div class="visit-foreground">
+        <div class="container">
+          <div class="visit-grid">
+            <div class="visit-intro" data-reveal>
+              <h2 id="visit-heading" class="section-heading">Visit Momo Mania</h2>
+              <p class="visit-copy">Hand-folded momos, house chilli chutney, and nine house classics alongside seven fusion chapters inside the menu book.</p>
+              <a class="book-cta-primary visit-cta sauce-button sauce-button--lg sauce-button--red" href="menu.html?chapter=cover">View Menu Book</a>
+            </div>
 
-          <div class="visit-map-panel" data-reveal>
-            <div class="map-frame">
-              <div class="map-grid-lines" aria-hidden="true"></div>
-              <svg class="map-compass" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
-                <circle cx="42" cy="42" r="34" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"></circle>
-                <circle cx="42" cy="42" r="24" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.35"></circle>
-                <line x1="42" y1="2" x2="42" y2="82" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45"></line>
-                <line x1="2" y1="42" x2="82" y2="42" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.45"></line>
-                <path d="M42 18 L48 42 L42 66 L36 42 Z" stroke="currentColor" stroke-width="1.2" fill="rgba(198,164,107,0.18)"></path>
-                <circle cx="42" cy="42" r="3" fill="currentColor"></circle>
-              </svg>
-              <p class="map-title">Directions &amp; map</p>
-              <p class="map-note">Location coordinates and map directions will be placed here once the restaurant address is confirmed.</p>
-              <p class="map-tag">Illustrative placeholder</p>
+            <div class="contact-pillars" id="contact-ledger" data-reveal>
+              <!-- Populated dynamically from data/menu.json -->
             </div>
           </div>
+
+          <p class="demo-disclosure">Momo Mania is a fictional concept showcase &mdash; imagery, pricing, and fusion menu concepts are illustrative, with no live ordering or dining room.</p>
         </div>
       </div>
     </section>
@@ -501,7 +465,8 @@
           <a class="footer-brand" href="#top" aria-label="Momo Mania — back to top">
             <img src="Assets/01_Brand/logo-stacked-dark.svg" alt="Momo Mania" width="180" height="68" loading="lazy" decoding="async">
           </a>
-          <p class="footer-brand-copy">Hand-folded momos &amp; house chutney, presented as a static brand showcase.</p>
+          <p class="footer-brand-copy">Hand-folded momos &amp; house chutney, presented as a static restaurant brand showcase.</p>
+          <a class="footer-book-link" href="menu.html?chapter=cover">Open Menu Book <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <nav class="footer-col" aria-label="Explore sections">
@@ -515,33 +480,28 @@
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-label="Menu categories">
-          <h3 class="footer-heading">Menu</h3>
+        <nav class="footer-col" aria-label="Menu book chapters">
+          <h3 class="footer-heading">Menu Book</h3>
           <ul>
-            <li><a href="#menu" data-jump-filter="All">All nine dishes</a></li>
-            <li><a href="#menu" data-jump-filter="Veg">Veg</a></li>
-            <li><a href="#menu" data-jump-filter="Chicken">Chicken</a></li>
-            <li><a href="#menu" data-jump-filter="Specials">Specials</a></li>
+            <li><a href="menu.html?chapter=contents">Contents &amp; cover</a></li>
+            <li><a href="menu.html?chapter=veg">Classics (Veg, Chicken, Specials)</a></li>
+            <li><a href="menu.html?chapter=pahari">Pahari &amp; Chinese-style</a></li>
+            <li><a href="menu.html?chapter=chilli">Chilli &amp; Noodle Momos</a></li>
+            <li><a href="menu.html?chapter=gravy">Gravy, Tandoori &amp; Gandhoraj</a></li>
           </ul>
         </nav>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Visit</h3>
-          <p class="footer-meta">Address, phone, email, hours, and social handles pending confirmation.</p>
-          <a class="footer-visit-link" href="#visit">Contact placeholders</a>
+          <h3 class="footer-heading">About this site</h3>
+          <p class="footer-meta">A static restaurant brand concept featuring local typography, editorial photography, and an interactive menu book.</p>
+          <a class="footer-visit-link" href="#visit">Visit &amp; enquiries</a>
         </div>
       </div>
 
-      <div class="ornament-rule ornament-rule-footer" aria-hidden="true">
-        <svg width="100%" height="14" viewBox="0 0 600 14" preserveAspectRatio="xMidYMid meet" fill="none">
-          <line x1="0" y1="7" x2="278" y2="7" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.35"></line>
-          <path d="M286 7 L293 2 L300 7 L307 2 L314 7 L307 12 L300 7 L293 12 Z" stroke="currentColor" stroke-width="0.9"></path>
-          <line x1="322" y1="7" x2="600" y2="7" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.35"></line>
-        </svg>
-      </div>
+      <div class="ornament-rule ornament-rule-footer" aria-hidden="true"></div>
 
       <div class="footer-bottom">
-        <p>Momo Mania &middot; Static demo showcase &middot; Illustrative photography &amp; unconfirmed contact fields</p>
+        <p>&copy; 2026 Momo Mania &middot; Concept restaurant showcase &middot; Illustrative imagery &amp; demo pricing</p>
         <a href="#top">Back to top</a>
       </div>
     </div>
@@ -581,6 +541,8 @@
     </div>
   </div>
 
+  <script src="js/menu-service.js" defer></script>
+  <script src="js/sauce-interactions.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digital Menu Book — Momo Mania</title>
+  <meta name="description" content="Browse all 67 illustrative momo entries across 11 categories in Momo Mania's interactive digital menu book and searchable list view. Created as a fictional restaurant design demonstration.">
+  <meta name="theme-color" content="#170E0A">
+  <meta property="og:title" content="Digital Menu Book — Momo Mania">
+  <meta property="og:description" content="Browse 67 illustrative momo entries across classics and seven fusion chapters in an interactive digital menu book.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Momo Mania">
+  <meta property="og:image" content="Assets/02_Hero/hero-desktop.webp">
+  <meta property="og:image:alt" content="Six steamed momos around a stoneware bowl of chilli chutney in a bamboo steamer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital Menu Book — Momo Mania">
+  <meta name="twitter:description" content="Interactive digital menu book featuring 67 illustrative momo entries — fictional restaurant design demonstration.">
+  <meta name="twitter:image" content="Assets/02_Hero/hero-desktop.webp">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Momo Mania Digital Menu Book",
+      "description": "Interactive 40-leaf digital menu book and searchable list view presenting 67 illustrative momo entries for a fictional restaurant portfolio showcase.",
+      "inLanguage": "en",
+      "genre": "Portfolio design demonstration"
+    }
+  </script>
+
+  <link rel="icon" href="Assets/01_Brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="Assets/01_Brand/favicon.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="Assets/01_Brand/favicon.png">
+
+  <link rel="preload" href="Assets/05_Typography/Eczar_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Assets/05_Typography/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/menu-book.css">
+</head>
+<body data-view="book">
+  <a class="skip-link" href="#book-main">Skip to menu</a>
+
+  <header class="book-header">
+    <div class="book-header-inner">
+      <a class="book-back-link" href="index.html">
+        <span aria-hidden="true">&larr;</span>
+        <span>Home</span>
+      </a>
+
+      <nav class="chapter-tabs" id="chapter-tabs" aria-label="Menu book chapters">
+        <button type="button" class="chapter-tab" data-chapter="cover" aria-current="page">Cover</button>
+        <button type="button" class="chapter-tab" data-chapter="veg">Veg</button>
+        <button type="button" class="chapter-tab" data-chapter="chicken">Chicken</button>
+        <button type="button" class="chapter-tab" data-chapter="specials">Specials</button>
+        <button type="button" class="chapter-tab" data-chapter="pahari">Pahari</button>
+        <button type="button" class="chapter-tab" data-chapter="chinese">Chinese</button>
+        <button type="button" class="chapter-tab" data-chapter="chilli">Chilli</button>
+        <button type="button" class="chapter-tab" data-chapter="noodle">Noodles</button>
+        <button type="button" class="chapter-tab" data-chapter="gravy">Gravy</button>
+        <button type="button" class="chapter-tab" data-chapter="tandoori">Tandoori</button>
+        <button type="button" class="chapter-tab" data-chapter="gandhoraj">Gandhoraj</button>
+        <button type="button" class="chapter-tab" data-chapter="additional">More</button>
+      </nav>
+
+      <button
+        type="button"
+        class="view-toggle"
+        id="view-toggle"
+        aria-pressed="false">
+        List view
+      </button>
+    </div>
+  </header>
+
+  <main id="book-main" class="book-workspace">
+    <p class="sr-only" id="book-status" aria-live="polite"></p>
+
+    <!-- Realistic Interactive Curved Page-Flip Book (40 physical pages) -->
+    <div class="book-shell" id="book-shell">
+      <div class="book-stage" id="book-stage">
+        <div class="book-thickness-rail book-rail-left" id="book-rail-left" aria-hidden="true"></div>
+        <div class="book-flip-mount" id="flip-book" role="region" aria-label="Momo Mania interactive menu book">
+          <!-- Populated dynamically from data/menu.json -->
+        </div>
+        <div class="book-thickness-rail book-rail-right" id="book-rail-right" aria-hidden="true"></div>
+      </div>
+
+      <div class="book-controls" aria-label="Menu page controls">
+        <button type="button" class="page-btn" id="btn-prev" aria-label="Previous page">
+          <span aria-hidden="true">&larr;</span>
+          <span>Previous</span>
+        </button>
+
+        <span class="page-indicator" id="page-indicator" aria-live="polite">Cover</span>
+
+        <button type="button" class="page-btn" id="btn-next" aria-label="Next page">
+          <span>Next</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <p class="book-hint" id="book-hint" aria-hidden="true">Drag or click page corners, swipe, or use arrow keys to turn pages</p>
+    </div>
+
+    <!-- Accessible Non-Animated Linear Menu Fallback -->
+    <div class="linear-menu" id="linear-menu" hidden>
+      <!-- Populated dynamically from data/menu.json -->
+    </div>
+  </main>
+
+  <footer class="book-footer">
+    <div class="book-footer-inner">
+      <p>&copy; 2026 Momo Mania &middot; Fictional concept showcase &middot; Illustrative INR pricing &amp; portions (6 pieces)</p>
+      <a href="index.html">Return to homepage</a>
+    </div>
+  </footer>
+
+  <!-- Dish Photo Lightbox -->
+  <div class="lightbox" id="book-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lightbox-backdrop" data-close-lb></div>
+    <div class="lightbox-panel" role="document">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close photograph view">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19"></path>
+        </svg>
+      </button>
+      <div class="lightbox-media">
+        <img id="lb-img" src="" alt="" width="504" height="378">
+      </div>
+      <div class="lightbox-body">
+        <p class="lightbox-meta" id="lb-meta"></p>
+        <div class="lightbox-title-row">
+          <h2 class="lightbox-title" id="lb-title"></h2>
+          <span class="lightbox-price" id="lb-price"></span>
+        </div>
+        <p class="lightbox-desc" id="lb-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/page-flip.browser.js" defer></script>
+  <script src="js/menu-service.js" defer></script>
+  <script src="js/menu-book.js" defer></script>
+</body>
+</html>
