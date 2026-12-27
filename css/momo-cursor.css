@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Momo Mania — Custom Cycling Momo Cursor (Fine-Pointer Desktop Only)
+   Transitions smoothly: Steamed -> Fried -> Pan-Fried -> Gandhoraj
+   Preserves touch devices and prefers-reduced-motion untouched.
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-momo-cursor,
+  body.has-momo-cursor a,
+  body.has-momo-cursor button,
+  body.has-momo-cursor input,
+  body.has-momo-cursor select,
+  body.has-momo-cursor label {
+    cursor: none !important;
+  }
+
+  body.has-momo-cursor input[type="search"],
+  body.has-momo-cursor input[type="text"] {
+    cursor: text !important;
+  }
+}
+
+.momo-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.momo-cursor.is-visible {
+  opacity: 1;
+}
+
+/* Precise antique-gold hotspot dot at exact pointer coordinates */
+.momo-cursor-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background-color: #C6A46B;
+  box-shadow: 0 0 0 1px rgba(23, 14, 10, 0.72);
+  z-index: 3;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.momo-cursor-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 5px 8px rgba(10, 6, 4, 0.45));
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle interactive hover halo */
+.momo-cursor-ring {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 107, 0);
+  transform: scale(0.84);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.momo-cursor.is-interactive .momo-cursor-ring {
+  border-color: rgba(198, 164, 107, 0.72);
+  transform: scale(1.12);
+}
+
+.momo-cursor.is-interactive .momo-cursor-shell {
+  transform: scale(1.14);
+}
+
+.momo-cursor.is-pressed .momo-cursor-shell {
+  transform: scale(0.88, 0.80);
+}
+
+.momo-cursor.is-text {
+  opacity: 0;
+}
+
+/* Four smooth crossfading momo stages */
+.momo-cursor-stage {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  transform: scale(0.76) rotate(-14deg);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.momo-cursor-stage.is-active {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Compact subtle label pill shown briefly right when switching stage */
+.momo-cursor-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background-color: rgba(23, 14, 10, 0.88);
+  border: 1px solid rgba(198, 164, 107, 0.42);
+  color: #F3E8D5;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, -4px);
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.momo-cursor-label.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .momo-cursor {
+    display: none !important;
+  }
+}

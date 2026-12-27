@@ -1241,12 +1241,6 @@ button {
   color: var(--ink-subtle);
 }
 
-@media (min-width: 1200px) {
-  .menu-note-marquee {
-    display: none;
-  }
-}
-
 .dish-diet {
   margin-top: auto;
   padding-top: 6px;
