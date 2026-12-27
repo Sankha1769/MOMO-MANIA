@@ -679,9 +679,8 @@
     }
 
     function ensureClones() {
-      // Where all 3 classic dishes fit cleanly on desktop (>=1200px), display a
-      // balanced static editorial row instead of redundant looping duplicates.
-      const useStaticRow = prefersReducedMotion.matches || (window.innerWidth >= 1200 && items.length <= 3);
+      // Infinite horizontal marquee across all screen sizes (static only under reduced motion).
+      const useStaticRow = prefersReducedMotion.matches;
       if (useStaticRow) {
         viewport.classList.add("is-static");
         cloneGroups.forEach((g) => g.remove());
